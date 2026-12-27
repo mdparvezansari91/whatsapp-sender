@@ -1,0 +1,52 @@
+{
+ "manifest_version": 3,
+ "name": "Bulk Sender for WhatsApp Web",
+ "version": "3.0.0",
+ "permissions": [
+  "storage",
+  "unlimitedStorage",
+  "alarms",
+  "tabs"
+ ],
+ "host_permissions": [
+  "https://web.whatsapp.com/*"
+ ],
+ "background": {
+  "service_worker": "bg.js",
+  "type": "module"
+ },
+ "action": {
+  "default_title": "Open Bulk Sender"
+ },
+ "content_scripts": [
+  {
+   "matches": [
+    "https://web.whatsapp.com/*"
+   ],
+   "js": [
+    "content.js"
+   ]
+  },
+  {
+   "matches": [
+    "https://web.whatsapp.com/*"
+   ],
+   "js": [
+    "lib/wppconnect-wa.js",
+    "wa.js"
+   ],
+   "world": "MAIN"
+  }
+ ],
+ "minimum_chrome_version": "116",
+ "web_accessible_resources": [
+  {
+   "resources": [
+    "dashboard.html"
+   ],
+   "matches": [
+    "https://web.whatsapp.com/*"
+   ]
+  }
+ ]
+}
